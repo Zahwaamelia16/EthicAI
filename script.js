@@ -1844,7 +1844,7 @@ if (window.lucide) {
   });
 
 
-  // Mengganti format APA atau IEEE.
+  // Mengganti format APA atau IEEE
   form.querySelectorAll(
     'input[name="academicFormat"]'
   ).forEach((input) => {
