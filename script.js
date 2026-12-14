@@ -706,6 +706,40 @@ if (window.lucide) {
   }
 
 
+  // Mengisi input melalui tombol pilihan cepat (.decl-chip).
+  document.querySelectorAll(".decl-chips").forEach((chipGroup) => {
+    const targetId = chipGroup.dataset.target;
+    const mode = chipGroup.dataset.mode;
+    const targetInput = document.getElementById(targetId);
+
+    if (!targetInput) return;
+
+    chipGroup.querySelectorAll(".decl-chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        const cleanText = chip.textContent.replace(/^\+\s*/, "").trim();
+
+        if (mode === "replace") {
+          targetInput.value = cleanText;
+        } else {
+          const currentItems = targetInput.value
+            .split(",")
+            .map((item) => item.trim())
+            .filter(Boolean);
+
+          const alreadyExists = currentItems.some(
+            (item) => item.toLowerCase() === cleanText.toLowerCase()
+          );
+
+          if (!alreadyExists) {
+            currentItems.push(cleanText);
+            targetInput.value = currentItems.join(", ");
+          }
+        }
+      });
+    });
+  });
+
+
   // Mengisi form dengan contoh.
   if (sampleBtn) {
     sampleBtn.addEventListener("click", () => {
