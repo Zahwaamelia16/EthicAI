@@ -4610,3 +4610,157 @@ button .tool-arrow {
     min-height: 43px;
   }
 }
+/* =========================================================
+   CUSTOM DROPDOWN - ACADEMIC CITATION GENERATOR
+   ========================================================= */
+
+.citation-custom-select {
+  position: relative;
+  width: 100%;
+  z-index: 5;
+}
+
+.citation-custom-select.is-open {
+  z-index: 50;
+}
+
+/* Menyembunyikan select asli tanpa menghapus fungsinya */
+.citation-custom-select .citation-native-select {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+/* Tombol utama dropdown */
+.citation-select-trigger {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  min-height: 44px;
+  padding: 12px 14px;
+
+  border: 1px solid #dce4dd;
+  border-radius: 10px;
+
+  color: var(--green-text);
+  background: #fcfcf9;
+
+  font-family: var(--font);
+  font-size: 11px;
+  font-weight: 400;
+  text-align: left;
+
+  cursor: pointer;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.citation-select-trigger:hover,
+.citation-select-trigger:focus {
+  border-color: var(--green);
+  outline: none;
+  box-shadow: 0 0 0 4px rgba(7, 63, 54, 0.07);
+}
+
+/* Ikon panah */
+.citation-select-arrow {
+  width: 8px;
+  height: 8px;
+  flex-shrink: 0;
+
+  border-right: 1.5px solid var(--green-text);
+  border-bottom: 1.5px solid var(--green-text);
+
+  transform: rotate(45deg);
+  transition: transform 0.2s ease;
+}
+
+.citation-custom-select.is-open .citation-select-arrow {
+  transform: rotate(225deg);
+}
+
+/* Panel pilihan dropdown */
+.citation-select-menu {
+  position: absolute;
+  top: calc(100% + 7px);
+  left: 0;
+  width: 100%;
+  box-sizing: border-box;
+
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+
+  padding: 7px;
+
+  background: #fffefa;
+  border: 1px solid #dce4dd;
+  border-radius: 11px;
+
+  box-shadow: 0 10px 28px rgba(7, 63, 54, 0.13);
+
+  z-index: 100;
+  animation: citationDropdownShow 0.16s ease;
+}
+
+.citation-select-menu[hidden] {
+  display: none !important;
+}
+
+/* Setiap pilihan */
+.citation-select-option {
+  display: flex;
+  align-items: center;
+  width: 100%;
+
+  padding: 10px 12px;
+
+  border: none;
+  border-radius: 7px;
+
+  color: var(--green-text);
+  background: transparent;
+
+  font-family: var(--font);
+  font-size: 11px;
+  text-align: left;
+
+  cursor: pointer;
+  transition: background 0.18s ease;
+}
+
+.citation-select-option:hover,
+.citation-select-option:focus {
+  background: #edf3ed;
+  outline: none;
+}
+
+/* Pilihan aktif */
+.citation-select-option[aria-selected="true"] {
+  color: #073f36;
+  background: #e8f0e9;
+  font-weight: 600;
+}
+
+/* Animasi */
+@keyframes citationDropdownShow {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

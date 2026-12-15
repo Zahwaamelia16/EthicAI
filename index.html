@@ -747,19 +747,99 @@
         <h2>Detail sumber akademik</h2>
         <p class="citation-required">* Informasi wajib diisi</p>
 
-        <!-- JENIS SUMBER -->
-        <div class="citation-field">
-          <label for="academicSourceType">Jenis sumber *</label>
+      <!-- JENIS SUMBER -->
+      <div class="citation-field">
+        <label id="academicSourceTypeLabel" for="academicSourceTypeTrigger">
+          Jenis sumber *
+        </label>
 
-          <select id="academicSourceType" required>
+        <div
+          class="citation-custom-select"
+          data-citation-select="academicSourceType"
+        >
+          <!-- Select asli dipertahankan untuk fungsi generator -->
+          <select
+            id="academicSourceType"
+            class="citation-native-select"
+            required
+            tabindex="-1"
+            aria-hidden="true"
+          >
             <option value="journal">Artikel Jurnal</option>
             <option value="book">Buku</option>
             <option value="website">Website</option>
             <option value="conference">Prosiding Konferensi</option>
           </select>
 
-          <small>Pilih jenis sumber referensi yang digunakan.</small>
+          <!-- Tombol dropdown custom -->
+          <button
+            type="button"
+            id="academicSourceTypeTrigger"
+            class="citation-select-trigger"
+            aria-haspopup="listbox"
+            aria-expanded="false"
+            aria-controls="academicSourceTypeOptions"
+          >
+            <span class="citation-select-value">Artikel Jurnal</span>
+            <span class="citation-select-arrow" aria-hidden="true"></span>
+          </button>
+
+          <!-- Daftar pilihan -->
+          <div
+            id="academicSourceTypeOptions"
+            class="citation-select-menu"
+            role="listbox"
+            aria-labelledby="academicSourceTypeLabel"
+            hidden
+          >
+            <button
+              type="button"
+              class="citation-select-option"
+              role="option"
+              data-value="journal"
+              aria-selected="true"
+              tabindex="-1"
+            >
+              Artikel Jurnal
+            </button>
+
+            <button
+              type="button"
+              class="citation-select-option"
+              role="option"
+              data-value="book"
+              aria-selected="false"
+              tabindex="-1"
+            >
+              Buku
+            </button>
+
+            <button
+              type="button"
+              class="citation-select-option"
+              role="option"
+              data-value="website"
+              aria-selected="false"
+              tabindex="-1"
+            >
+              Website
+            </button>
+
+            <button
+              type="button"
+              class="citation-select-option"
+              role="option"
+              data-value="conference"
+              aria-selected="false"
+              tabindex="-1"
+            >
+              Prosiding Konferensi
+            </button>
+          </div>
         </div>
+
+        <small>Pilih jenis sumber referensi yang digunakan.</small>
+      </div>
 
         <!-- FORM INPUT DINAMIS -->
         <div id="academicDynamicFields"></div>

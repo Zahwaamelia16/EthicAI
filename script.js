@@ -1998,3 +1998,202 @@ if (window.lucide) {
   });
 
 })();
+/* =========================================================
+   CUSTOM DROPDOWN - ACADEMIC CITATION GENERATOR
+   Tetap terhubung dengan select asli dan event change.
+   ========================================================= */
+
+(() => {
+  const wrapper = document.querySelector(
+    '[data-citation-select="academicSourceType"]'
+  );
+
+  const sourceType = document.getElementById(
+    "academicSourceType"
+  );
+
+  if (!wrapper || !sourceType) return;
+
+  const trigger = wrapper.querySelector(
+    ".citation-select-trigger"
+  );
+
+  const valueLabel = wrapper.querySelector(
+    ".citation-select-value"
+  );
+
+  const menu = wrapper.querySelector(
+    ".citation-select-menu"
+  );
+
+  const options = Array.from(
+    menu.querySelectorAll(".citation-select-option")
+  );
+
+  let activeIndex = Math.max(
+    0,
+    options.findIndex(
+      (option) => option.dataset.value === sourceType.value
+    )
+  );
+
+  // Menyesuaikan tampilan dengan nilai select asli.
+  function syncDropdown() {
+    const selectedOption = options.find(
+      (option) => option.dataset.value === sourceType.value
+    );
+
+    if (!selectedOption) return;
+
+    valueLabel.textContent = selectedOption.textContent.trim();
+
+    options.forEach((option) => {
+      const selected =
+        option.dataset.value === sourceType.value;
+
+      option.setAttribute(
+        "aria-selected",
+        String(selected)
+      );
+
+      if (selected) {
+        activeIndex = options.indexOf(option);
+      }
+    });
+  }
+
+  // Membuka dropdown.
+  function openDropdown() {
+    menu.hidden = false;
+
+    wrapper.classList.add("is-open");
+
+    trigger.setAttribute("aria-expanded", "true");
+
+    const selectedOption = options[activeIndex];
+
+    selectedOption?.focus();
+  }
+
+  // Menutup dropdown.
+  function closeDropdown(returnFocus = false) {
+    menu.hidden = true;
+
+    wrapper.classList.remove("is-open");
+
+    trigger.setAttribute("aria-expanded", "false");
+
+    if (returnFocus) {
+      trigger.focus();
+    }
+  }
+
+  // Memilih salah satu sumber referensi.
+  function selectOption(option) {
+    if (!option) return;
+
+    sourceType.value = option.dataset.value;
+
+    syncDropdown();
+
+    closeDropdown(true);
+
+    // Menjalankan event change agar form dinamis tetap bekerja.
+    sourceType.dispatchEvent(
+      new Event("change", { bubbles: true })
+    );
+  }
+
+  // Klik tombol dropdown.
+  trigger.addEventListener("click", () => {
+    if (menu.hidden) {
+      openDropdown();
+    } else {
+      closeDropdown();
+    }
+  });
+
+  // Klik pilihan.
+  options.forEach((option, index) => {
+    option.addEventListener("click", () => {
+      selectOption(option);
+    });
+
+    // Navigasi keyboard.
+    option.addEventListener("keydown", (event) => {
+      if (event.key === "ArrowDown") {
+        event.preventDefault();
+
+        activeIndex = (index + 1) % options.length;
+        options[activeIndex].focus();
+      }
+
+      if (event.key === "ArrowUp") {
+        event.preventDefault();
+
+        activeIndex =
+          (index - 1 + options.length) % options.length;
+
+        options[activeIndex].focus();
+      }
+
+      if (event.key === "Home") {
+        event.preventDefault();
+
+        activeIndex = 0;
+        options[activeIndex].focus();
+      }
+
+      if (event.key === "End") {
+        event.preventDefault();
+
+        activeIndex = options.length - 1;
+        options[activeIndex].focus();
+      }
+
+      if (event.key === "Escape") {
+        event.preventDefault();
+        closeDropdown(true);
+      }
+
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        selectOption(option);
+      }
+    });
+  });
+
+  // Navigasi dari tombol utama.
+  trigger.addEventListener("keydown", (event) => {
+    if (
+      event.key === "ArrowDown" ||
+      event.key === "ArrowUp"
+    ) {
+      event.preventDefault();
+
+      activeIndex = options.findIndex(
+        (option) => option.dataset.value === sourceType.value
+      );
+
+      openDropdown();
+    }
+
+    if (event.key === "Escape" && !menu.hidden) {
+      event.preventDefault();
+      closeDropdown(true);
+    }
+  });
+
+  // Menutup dropdown ketika klik di luar komponen.
+  document.addEventListener("click", (event) => {
+    if (!wrapper.contains(event.target)) {
+      closeDropdown();
+    }
+  });
+
+  // Sinkronisasi jika select asli berubah dari script lain.
+  sourceType.addEventListener("change", syncDropdown);
+
+  // Tampilan awal.
+  syncDropdown();
+})();
